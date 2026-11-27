@@ -126,6 +126,14 @@ do
   check('long word wraps', ok)
   lines = doc('**bold**, next', 84)
   check('punctuation stays with word', find(lines, 'bold, next'))
+  local inl = require('vellum.inline')
+  local coded = {}
+  for _, src in ipairs({ 'a `x` b', '`x`', 'a `x`, b' }) do
+    for _, s in ipairs(inl.wrap(inl.parse(src, {}), 80)[1]) do
+      if vim.tbl_contains(s[2] or {}, 'VellumCode') then coded[#coded + 1] = s[1] end
+    end
+  end
+  check('code span color covers only the code', vim.deep_equal(coded, { 'x', 'x', 'x' }), vim.inspect(coded))
   check('empty doc', #doc('') >= 1)
   check('unclosed fence', find(doc('```lua\nz = 3'), 'z = 3'))
   check('tabs expand', find(doc('```\n\tq\n```'), '    q'))

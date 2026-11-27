@@ -126,7 +126,7 @@ function M.parse(text, hl)
       elseif t == 'code_span' then
         local code = text:sub(cs + 1, ce):gsub('^`+', ''):gsub('`+$', ''):gsub('\n', ' ')
         if code:match('^ .* $') then code = code:sub(2, -2) end
-        segs[#segs + 1] = { ' ' .. code .. ' ', with(hls, 'VellumCode') }
+        segs[#segs + 1] = { code, with(hls, 'VellumCode') }
       elseif t == 'latex_block' then
         formula(text:sub(cs + 1, ce), text:sub(ce + 1, ce + 1), hls)
       elseif t == 'inline_link' or t == 'full_reference_link' or t == 'collapsed_reference_link' then
